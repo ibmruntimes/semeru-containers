@@ -26,7 +26,7 @@ RUN microdnf install -y \
 
 LABEL name="IBM Semeru Runtime " \
       vendor="International Business Machines Corporation" \
-      version="27.0.1.0" \
+      version="27.0.1.10" \
       release="27" \
       maintainer="jayasg12@in.ibm.com" \
       run="docker run --rm -ti <image_name:tag> /bin/bash" \
@@ -81,27 +81,27 @@ RUN --mount=type=secret,id=criu_secrets source /run/secrets/criu_secrets; \
 
 ENV PATH="/usr/local/sbin:$PATH"
 
-ENV JAVA_VERSION 27.0.1.0
+ENV JAVA_VERSION 27.0.1.10
 
 RUN --mount=type=secret,id=criu_secrets source /run/secrets/criu_secrets; \
     set -eux; \
     ARCH="$(uname -m)"; \
     case "${ARCH}" in \
        aarch64|arm64) \
-         ESUM='009d9e371f6eb41d5c88bed7aab0d3e1fdc4d23729565cf4c56a4f500806e4fe'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.0/ibm-semeru-open-jdk_aarch64_linux_27.0.1.0.tar.gz'; \
+         ESUM='4a076136823c66bccfd52d3f2a5746debbf7c86f66d6e5c902fa6f207974818a'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.10/ibm-semeru-open-jdk_aarch64_linux_27.0.1.10.tar.gz'; \
          ;; \
        amd64|x86_64) \
-         ESUM='2fbccd11bf2da7e3ae57d89f840eee89c7f8d9e1f8e7a7f3c345a228856e8eb8'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.0/ibm-semeru-open-jdk_x64_linux_27.0.1.0.tar.gz'; \
+         ESUM='aee16da3bb45f86bec89380145d8bbb1cbdaedaaad77d3af366492c8a7c385c7'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.10/ibm-semeru-open-jdk_x64_linux_27.0.1.10.tar.gz'; \
          ;; \
        ppc64el|ppc64le) \
-         ESUM='5e642aabfddd77549ce0b42cd651d9a190dceda621a684a757b4209586637130'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.0/ibm-semeru-open-jdk_ppc64le_linux_27.0.1.0.tar.gz'; \
+         ESUM='623609b9545188bb056c86af7b1023702fb0382b2f40b3d4c8befb398e996248'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.10/ibm-semeru-open-jdk_ppc64le_linux_27.0.1.10.tar.gz'; \
          ;; \
        s390x) \
-         ESUM='064e70073e14822e9cbe0b30a6a89e58f4c343b33a3f9fdfed8973537b3419ef'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.0/ibm-semeru-open-jdk_s390x_linux_27.0.1.0.tar.gz'; \
+         ESUM='9cb011d0416a144387137a675d53d23c1dc1e90485c19190bae349a4e9f9d13a'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru27-binaries/releases/download/jdk-27.0.1.10/ibm-semeru-open-jdk_s390x_linux_27.0.1.10.tar.gz'; \
          ;;\
        *) \
          echo "Unsupported arch: ${ARCH}"; \

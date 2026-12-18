@@ -26,7 +26,7 @@ RUN microdnf install -y \
 
 LABEL name="IBM Semeru Runtime Certified Edition" \
       vendor="International Business Machines Corporation" \
-      version="21.0.13.0" \
+      version="21.0.13.10" \
       release="21" \
       maintainer="jayasg12@in.ibm.com" \
       run="docker run --rm -ti <image_name:tag> /bin/bash" \
@@ -81,27 +81,27 @@ RUN --mount=type=secret,id=criu_secrets source /run/secrets/criu_secrets; \
 
 ENV PATH="/usr/local/sbin:$PATH"
 
-ENV JAVA_VERSION 21.0.13.0
+ENV JAVA_VERSION 21.0.13.10
 
 RUN --mount=type=secret,id=criu_secrets source /run/secrets/criu_secrets; \
     set -eux; \
     ARCH="$(uname -m)"; \
     case "${ARCH}" in \
        aarch64|arm64) \
-         ESUM='7f1dc470b861d699cf8bcbf1e507b8f97072b92ef8a10668360172612eb7ef6c'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.0/ibm-semeru-certified-jre_aarch64_linux_21.0.13.0.tar.gz'; \
+         ESUM='4d721319265d4d86070614ff7e30ce89149b572e573da17b876d27b0cf5c53da'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-certified-jre_aarch64_linux_21.0.13.10.tar.gz'; \
          ;; \
        amd64|x86_64) \
-         ESUM='ec9e84e6a9411c48a530988c6248a164b9472b4dfe3ac2115399314e4b8ebe37'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.0/ibm-semeru-certified-jre_x64_linux_21.0.13.0.tar.gz'; \
+         ESUM='1e13c5f814dd1c68bf3525b9549f24c1e800578568d937e668b1b9813920d30b'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-certified-jre_x64_linux_21.0.13.10.tar.gz'; \
          ;; \
        ppc64el|ppc64le) \
-         ESUM='e314b3ffbefeefae54bb3eec03287a3f1cfaa30d48f9e14f2bb498547fd70fdb'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.0/ibm-semeru-certified-jre_ppc64le_linux_21.0.13.0.tar.gz'; \
+         ESUM='35398b95228768c3c14c1a9e9bc16d2a454ba744bce006360d765faf47deb339'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-certified-jre_ppc64le_linux_21.0.13.10.tar.gz'; \
          ;; \
        s390x) \
-         ESUM='67527a1918c9200aea5e751668f1b917c575c3cca350289f317e89ed0ef90092'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.0/ibm-semeru-certified-jre_s390x_linux_21.0.13.0.tar.gz'; \
+         ESUM='331fa3652d3f23c0c4d21d47beb60f3e5743d37eaa040a3a0561599736f65c2e'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru21-certified-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-certified-jre_s390x_linux_21.0.13.10.tar.gz'; \
          ;; \
        *) \
          echo "Unsupported arch: ${ARCH}"; \
