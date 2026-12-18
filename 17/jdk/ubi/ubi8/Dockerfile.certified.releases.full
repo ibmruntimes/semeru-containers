@@ -26,7 +26,7 @@ RUN dnf install -y \
 
 LABEL name="IBM Semeru Runtime Certified Edition" \
       vendor="International Business Machines Corporation" \
-      version="17.0.21.0" \
+      version="17.0.21.10" \
       release="17" \
       maintainer="jayasg12@in.ibm.com" \
       run="docker run --rm -ti <image_name:tag> /bin/bash" \
@@ -81,26 +81,26 @@ RUN --mount=type=secret,id=criu_secrets source /run/secrets/criu_secrets; \
 
 ENV PATH="/usr/local/sbin:$PATH"
 
-ENV JAVA_VERSION 17.0.21.0
+ENV JAVA_VERSION 17.0.21.10
 
 RUN set -eux; \
     ARCH="$(uname -m)"; \
     case "${ARCH}" in \
        aarch64|arm64) \
-         ESUM='a94e9382ffafd92e97cf1a1c2430bfcaeea1a3fdddcf601365fb06f7949dcc5e'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-certified-jdk_aarch64_linux_17.0.21.0.tar.gz'; \
+         ESUM='b49012c0b7be84d69afb2af077d234ccf0ee1c7e1ac28a68e131cec009e6ca61'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-certified-jdk_aarch64_linux_17.0.21.10.tar.gz'; \
          ;; \
        amd64|x86_64) \
-         ESUM='125ae6d7f4cf67baedc0514bdaa10e3ad37a0558f6ca8b1f2f7044a53bda969e'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-certified-jdk_x64_linux_17.0.21.0.tar.gz'; \
+         ESUM='87aedbb2ef55308e25ab007195263d88f332508e5851d5b5dd88e8d45f471f25'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-certified-jdk_x64_linux_17.0.21.10.tar.gz'; \
          ;; \
        ppc64el|ppc64le) \
-         ESUM='b1d6d1ff49ae7e936fff011397e2aaf2440ab998e14ae4c5d70c6ba06de23b13'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-certified-jdk_ppc64le_linux_17.0.21.0.tar.gz'; \
+         ESUM='ae74fa386980fa90a35d6d4c09abaa389ed2f306e3431d6d2792a55f1ac7deec'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-certified-jdk_ppc64le_linux_17.0.21.10.tar.gz'; \
          ;; \
        s390x) \
-         ESUM='e227d569ed65b18972113076f4b22b987043b57fd4bb3158bd5a492a5b3fef0c'; \
-         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-certified-jdk_s390x_linux_17.0.21.0.tar.gz'; \
+         ESUM='84f3b6432c979a64e8098beda2afca96313d864730a1a469f2a42f21ba99d822'; \
+         BINARY_URL='https://github.com/ibmruntimes/semeru17-certified-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-certified-jdk_s390x_linux_17.0.21.10.tar.gz'; \
          ;; \
        *) \
          echo "Unsupported arch: ${ARCH}"; \
